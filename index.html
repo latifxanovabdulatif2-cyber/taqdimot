@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UySavdo — Onlayn do'kon</title>
+  <meta name="description" content="UySavdo — ro'zg'or buyumlari, aksessuarlar va gadjetlar. 52+ mahsulot, chegirmalar, tez yetkazib berish. Namangan, Go'zal. +998 93 870 55 51">
+  <meta name="keywords" content="UySavdo, onlayn do'kon, ro'zg'or, aksessuarlar, gadjetlar, chegirma, Namangan, Go'zal">
+  <meta name="theme-color" content="#5A3E2B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UySavdo — Uyingiz va hayotingiz uchun eng yaxshisi">
+  <meta property="og:description" content="Ro'zg'or, aksessuarlar va gadjetlar — hammasi bir joyda. Chegirmalar va tez yetkazib berish.">
+  <meta property="og:site_name" content="UySavdo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UySavdo — Onlayn do'kon">
+  <meta name="twitter:description" content="52+ mahsulot, chegirmalar, tez yetkazib berish. Do'stlaringizga ulashing!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="UySavdo bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 9.5L12 3l9 6.5V21a1 1 0 01-1 1h-5v-5H9v5H4a1 1 0 01-1-1V9.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9 21v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Uy<span class="brand-accent">Savdo</span></span>
+      </a>
+
+      <div class="search-wrap">
+        <label class="search" for="searchInput">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <input id="searchInput" type="search" placeholder="Mahsulot qidirish..." autocomplete="off">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </label>
+      </div>
+
+      <div class="time-switch" id="timeSwitch" role="group" aria-label="Kun vaqti rezhimi">
+        <button class="time-switch-btn time-morning" id="morningBtn" aria-pressed="true" title="Ertalab rezhimi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="time-switch-label">Ertalab</span>
+        </button>
+        <button class="time-switch-btn time-evening" id="eveningBtn" aria-pressed="false" title="Kechqurun rezhimi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="time-switch-label">Kechqurun</span>
+        </button>
+      </div>
+
+      <button class="cart-trigger" id="cartTrigger" aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="false">
+        <span class="cart-trigger-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 7V6a4 4 0 018 0v1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 7h17l-1 14H4.5l-1-14z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="cart-trigger-text">Savat</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Onlayn do'kon
+        </p>
+        <h1 class="hero-title">Uyingiz va <span class="hero-title-accent">hayotingiz</span> uchun eng yaxshisi</h1>
+        <p class="hero-lead">Ro'zg'or buyumlari, zamonaviy aksessuarlar va foydali gadjetlar — sifatli mahsulotlar qulay narxlarda. Tanlang, savatga qo'shing va buyurtma bering.</p>
+        <div class="time-greeting" id="timeGreeting">
+          <span class="time-greeting-icon" id="timeGreetingIcon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <p class="time-greeting-title" id="timeGreetingTitle">Xayrli tong!</p>
+            <p class="time-greeting-text" id="timeGreetingText">Ertalab uchun eng yaxshi tanlovlar — yangi kun boshlanishiga tayyorlaning.</p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">
+            <span>Xaridni boshlash</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="hero-trust">
+            <div class="hero-trust-avatars" aria-hidden="true">
+              <span class="avatar" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=80&q=60')"></span>
+              <span class="avatar" style="background-image:url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=80&q=60')"></span>
+              <span class="avatar" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=80&q=60')"></span>
+            </div>
+            <p class="hero-trust-text"><strong>500+</strong> mamnun xaridor</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-collage">
+          <figure class="collage-card collage-card-main">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Zamonaviy aqlli soat" loading="eager" fetchpriority="high">
+            <figcaption class="collage-tag">
+              <span class="collage-tag-dot" aria-hidden="true"></span>
+              Yangi kelgan
+            </figcaption>
+          </figure>
+          <figure class="collage-card collage-card-float collage-card-float-a">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80" alt="Sifatli ryukzak" loading="lazy">
+          </figure>
+          <figure class="collage-card collage-card-float collage-card-float-b">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=500&q=80" alt="Atir va aksessuarlar" loading="lazy">
+          </figure>
+          <div class="hero-note">
+            <p class="hero-note-num">-20%</p>
+            <p class="hero-note-label">Birinchi xaridga</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C180,90 360,90 540,60 C720,30 900,0 1080,20 C1260,40 1380,70 1440,70 L1440,90 L0,90 Z" fill="#F7F3EA"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Perks -->
+  <div class="perks">
+    <div class="container perks-inner">
+      <div class="perk">
+        <span class="perk-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v8H3V7zM14 10h4l3 3v2h-7v-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="17.5" r="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <div>
+          <p class="perk-title">Tez yetkazib berish</p>
+          <p class="perk-text">O'zbekiston bo'ylab 1-3 kun</p>
+        </div>
+      </div>
+      <div class="perk">
+        <span class="perk-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <p class="perk-title">Sifat kafolati</p>
+          <p class="perk-text">Faqat tekshirilgan mahsulotlar</p>
+        </div>
+      </div>
+      <div class="perk">
+        <span class="perk-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <p class="perk-title">Doimiy aloqa</p>
+          <p class="perk-text">Savolingizga tez javob beramiz</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker — do'konni tanitish -->
+  <div class="brand-ticker" aria-hidden="true">
+    <div class="brand-ticker-track">
+      <span>UySavdo ✦ Ro'zg'or ✦ Aksessuarlar ✦ Gadjetlar ✦ Chegirmalar ✦ Tez yetkazib berish ✦ Namangan, Go'zal ✦</span>
+      <span>UySavdo ✦ Ro'zg'or ✦ Aksessuarlar ✦ Gadjetlar ✦ Chegirmalar ✦ Tez yetkazib berish ✦ Namangan, Go'zal ✦</span>
+    </div>
+  </div>
+
+  <!-- Spread the word -->
+  <section class="spread-section reveal" id="spread">
+    <div class="container spread-inner">
+      <div class="spread-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Do'konni taniting</p>
+        <h2 class="section-title">UySavdoni do'stlaringizga ulashing</h2>
+        <p class="section-lead">Yaxshi do'kon — gapirishga arziydi. Bir tugma bilan ulashing va birga xarid qiling!</p>
+        <div class="share-buttons">
+          <button type="button" class="share-btn share-telegram" data-share="telegram" aria-label="Telegram'da ulashish">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.2 20c-.3 1.3-1 1.6-2.1 1l-3.1-2.3-1.5 1.5c-.2.2-.3.3-.6.3h-.2l.1-3.4 6.2-5.6c.3-.3-.1-.5-.4-.2L8.7 16.4l-3.3-1c-.7-.2-.7-.7.1-1l13.1-5c.6-.2 1.1.1.9.9z"/></svg>
+            <span>Telegram</span>
+          </button>
+          <button type="button" class="share-btn share-whatsapp" data-share="whatsapp" aria-label="WhatsApp'da ulashish">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.4A10 10 0 1 0 12.04 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3a8.2 8.2 0 1 1 6.9 3.9zm4.5-6.1c-.2-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.2-.5-2.2-1.4-.8-.7-1.3-1.6-1.5-1.8-.1-.2 0-.3.1-.5l.4-.5.3-.3v-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.5s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+            <span>WhatsApp</span>
+          </button>
+          <button type="button" class="share-btn share-copy" data-share="copy" aria-label="Havolani nusxalash">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 007.5.5l2-2A5 5 0 0112 4l-1 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2A5 5 0 0112 20l1-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Havolani nusxalash</span>
+          </button>
+        </div>
+      </div>
+      <div class="spread-stats">
+        <div class="stat-card"><span class="stat-num" data-count="52">0</span><span class="stat-label">Mahsulot</span></div>
+        <div class="stat-card"><span class="stat-num" data-count="1200">0+</span><span class="stat-label">Xaridor</span></div>
+        <div class="stat-card"><span class="stat-num" data-count="20">0%</span><span class="stat-label">Gacha chegirma</span></div>
+        <div class="stat-card"><span class="stat-num" data-count="3">0</span><span class="stat-label">Kategoriya</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <main class="products-section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Katalog
+          </p>
+          <h2 class="section-title">Mashhur mahsulotlar</h2>
+          <p class="section-lead">Har bir mahsulotning aniq rasmi va narxi bilan tanishing.</p>
+        </div>
+        <p class="product-count"><span id="productCount">12</span> ta mahsulot</p>
+      </div>
+
+      <div class="time-promo" id="timePromo">
+        <div class="time-promo-icon" id="timePromoIcon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="time-promo-copy">
+          <p class="time-promo-title" id="timePromoTitle">Ertalabki maxsus tanlov</p>
+          <p class="time-promo-text" id="timePromoText">Bugun ertalab siz uchun tanlangan mahsulotlar — navbatdagi filtr bilan ularni ko'ring.</p>
+        </div>
+        <button class="time-promo-btn" id="timePromoBtn" data-time-filter="morning">
+          <span>Mahsulotlarni ko'rish</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="sale-banner" id="saleBanner">
+        <span class="sale-banner-tag">Chegirmalar</span>
+        <span class="sale-banner-text">Ayrim mahsulotlarda <strong>20% gacha</strong> chegirma — eski narx o'chirilgan holda ko'rsatiladi.</span>
+        <button class="sale-banner-btn" id="saleBannerBtn">Chegirmalarni ko'rish</button>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Kategoriya filtri">
+        <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all">Barchasi</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-filter="home">Ro'zg'or</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-filter="accessories">Aksessuarlar</button>
+        <button class="filter-btn" role="tab" aria-selected="false" data-filter="gadgets">Gadjetlar</button>
+        <button class="filter-btn sale-filter" role="tab" aria-selected="false" data-filter="sale">
+          <span aria-hidden="true">%</span> Chegirmalar
+        </button>
+        <span class="filters-divider" aria-hidden="true"></span>
+        <button class="filter-btn time-filter" role="tab" aria-selected="false" data-filter="morning" data-time-filter="morning">
+          <span aria-hidden="true">☀</span> Ertalab
+        </button>
+        <button class="filter-btn time-filter" role="tab" aria-selected="false" data-filter="evening" data-time-filter="evening">
+          <span aria-hidden="true">☾</span> Kechqurun
+        </button>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products rendered by JS -->
+      </div>
+
+      <p class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="empty-title">Hech narsa topilmadi</span>
+        <span class="empty-text">Boshqa so'z bilan qidirib ko'ring yoki filtrni o'zgartiring.</span>
+      </p>
+    </div>
+  </main>
+
+  <!-- About / value -->
+  <section class="about-strip" id="about">
+    <div class="container about-inner">
+      <div class="about-media">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80" alt="Yorqin va zamonaviy uy interyeri" loading="lazy">
+        <div class="about-media-badge">
+          <p class="about-media-badge-top">UySavdo</p>
+          <p class="about-media-badge-main">Sifatli tanlov</p>
+        </div>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Nega biz?
+        </p>
+        <h2 class="section-title">Kundalik hayotni qulayroq qilamiz</h2>
+        <p class="about-text">UySavdo — bu ro'zg'or uchun kerakli mayda-chuydalar, uslubingizni to'ldiradigan aksessuarlar va ishni osonlashtiradigan gadjetlar jamlangan onlayn do'kon. Biz har bir mahsulotni sizga foyda keltirishi uchun tanlaymiz.</p>
+        <ul class="about-list">
+          <li>
+            <span class="about-list-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Haqiqiy rasmlar va aniq tavsiflar</span>
+          </li>
+          <li>
+            <span class="about-list-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Oson buyurtma va qulay aloqa</span>
+          </li>
+          <li>
+            <span class="about-list-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Ro'zg'or, aksessuar va gadjetlar bir joyda</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Request -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          So'rov qoldiring
+        </p>
+        <h2 class="section-title">Savolingiz bormi? Yozing</h2>
+        <p class="section-lead">Mahsulot haqida so'rang, buyurtma bering yoki maslahat oling. Biz tez orada siz bilan bog'lanamiz.</p>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <div>
+              <p class="contact-card-label">Telefon</p>
+              <p class="contact-card-value">+998 93 870 55 51</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <div>
+              <p class="contact-card-label">Manzil</p>
+              <p class="contact-card-value">Namangan shahri, Go'zal</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <p class="contact-card-label">Ish vaqti</p>
+              <p class="contact-card-value">Har kuni 09:00 — 21:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="requestForm" novalidate>
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Ismingiz</span>
+              <input type="text" name="name" id="reqName" placeholder="Masalan: Ali" required>
+            </label>
+            <label class="field">
+              <span class="field-label">Telefon raqam</span>
+              <input type="tel" name="phone" id="reqPhone" placeholder="+998 93 870 55 51" required>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">Qaysi mahsulot? <span class="field-optional">(ixtiyoriy)</span></span>
+            <input type="text" name="product" id="reqProduct" placeholder="Mahsulot nomi">
+          </label>
+          <label class="field">
+            <span class="field-label">Xabaringiz</span>
+            <textarea name="message" id="reqMessage" rows="4" placeholder="So'rovingizni yozing..." required></textarea>
+          </label>
+          <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>So'rov yuborish</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-note">Tugmani bosish orqali sizga qo'ng'iroq qilishimizga rozilik bildirasiz.</p>
+        </form>
+        <div class="form-success" id="formSuccess" hidden>
+          <div class="form-success-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="form-success-title">So'rovingiz qabul qilindi!</h3>
+          <p class="form-success-text">Rahmat, <span id="successName" class="success-name"></span>. Tez orada operatorimiz siz bilan bog'lanadi.</p>
+          <div class="form-success-summary" id="successSummary"></div>
+          <button type="button" class="btn btn-secondary" id="newRequestBtn">Yana so'rov yuborish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a class="brand brand-footer" href="#">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 9.5L12 3l9 6.5V21a1 1 0 01-1 1h-5v-5H9v5H4a1 1 0 01-1-1V9.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Uy<span class="brand-accent">Savdo</span></span>
+        </a>
+        <p class="footer-tagline">Uyingiz va hayotingiz uchun foydali mahsulotlar. Sifat, qulaylik va ishonch.</p>
+        <div class="footer-socials">
+          <a class="social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21.5 3.5L2.5 10.5l7 2.5 2.5 7 3.5-4.5 4.5 3.5 1.5-15.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 13l8-6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
+          </a>
+          <a class="social-link" href="tel:+998938705551" aria-label="Telefon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.17 10.8 19.8 19.8 0 01.11 2.14 2 2 0 012.1.04h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.1 8.09a16 16 0 006.82 6.82l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72a2 2 0 011.72 2z" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-nav-col">
+        <p class="footer-heading">Bo'limlar</p>
+        <ul class="footer-links">
+          <li><a href="#products">Mahsulotlar</a></li>
+          <li><a href="#about">Biz haqimizda</a></li>
+          <li><a href="#contact">So'rov qoldirish</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <p class="footer-heading">Kategoriyalar</p>
+        <ul class="footer-links">
+          <li><button class="footer-filter-link" data-filter-link="home">Ro'zg'or buyumlari</button></li>
+          <li><button class="footer-filter-link" data-filter-link="accessories">Aksessuarlar</button></li>
+          <li><button class="footer-filter-link" data-filter-link="gadgets">Gadjetlar</button></li>
+        </ul>
+      </div>
+      <div class="footer-nav-col">
+        <p class="footer-heading">Aloqa</p>
+        <ul class="footer-contact">
+          <li>+998 93 870 55 51</li>
+          <li>info@uysavdo.uz</li>
+          <li>Namangan, Go'zal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 UySavdo. Barcha huquqlar himoyalangan.</p>
+      <p class="footer-bottom-note">Onlayn do'kon — qulay xarid.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Savat">
+      <div class="cart-drawer-header">
+        <div>
+          <p class="cart-drawer-eyebrow">Xaridlar</p>
+          <h2 class="cart-drawer-title">Savat</h2>
+        </div>
+        <button class="icon-btn" id="cartClose" aria-label="Savatni yopish">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="cart-drawer-body" id="cartItems">
+        <!-- Cart items rendered by JS -->
+      </div>
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-illu" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none"><path d="M6 7V6a4 4 0 018 0v1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M3.5 7h17l-1 14H4.5l-1-14z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="cart-empty-title">Savatingiz bo'sh</p>
+        <p class="cart-empty-text">Yoqgan mahsulotlarni savatga qo'shing.</p>
+        <button class="btn btn-secondary" id="cartStartShopping">Xaridni boshlash</button>
+      </div>
+      <div class="cart-drawer-footer" id="cartFooter">
+        <div class="cart-total-row">
+          <span>Jami:</span>
+          <span class="cart-total-value" id="cartTotal">0 so'm</span>
+        </div>
+        <p class="cart-total-saving" id="cartSaving" hidden></p>
+        <p class="cart-note">Yetkazib berish narxi buyurtma vaqtida aniqlanadi.</p>
+        <button class="btn btn-primary btn-full" id="checkoutBtn">
+          <span>Buyurtma berish</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-full" id="clearCartBtn">Savatni tozalash</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Buyurtma berish">
+      <div class="modal-header">
+        <div>
+          <p class="cart-drawer-eyebrow">Yakunlash</p>
+          <h2 class="modal-title">Buyurtma berish</h2>
+        </div>
+        <button class="icon-btn" id="checkoutClose" aria-label="Yopish">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary" id="orderSummary">
+          <!-- Summary rendered by JS -->
+        </div>
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <label class="field">
+            <span class="field-label">Ismingiz</span>
+            <input type="text" id="orderName" placeholder="To'liq ismingiz" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Telefon raqam</span>
+            <input type="tel" id="orderPhone" placeholder="+998 93 870 55 51" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Manzil</span>
+            <input type="text" id="orderAddress" placeholder="Shahar, tuman, ko'cha" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Izoh <span class="field-optional">(ixtiyoriy)</span></span>
+            <textarea id="orderNote" rows="2" placeholder="Qo'shimcha ma'lumot..."></textarea>
+          </label>
+          <p class="form-error" id="checkoutError" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Buyurtmani tasdiqlash</span>
+          </button>
+        </form>
+        <div class="order-success" id="orderSuccess" hidden>
+          <div class="form-success-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="form-success-title">Buyurtmangiz qabul qilindi!</h3>
+          <p class="form-success-text">Rahmat! Operatorimiz tez orada tasdiqlash uchun qo'ng'iroq qiladi.</p>
+          <p class="order-id">Buyurtma raqami: <strong id="orderId"></strong></p>
+          <button type="button" class="btn btn-secondary" id="orderDoneBtn">Yopish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product detail modal -->
+  <div class="modal-overlay" id="productOverlay" aria-hidden="true">
+    <div class="modal product-modal" role="dialog" aria-modal="true" aria-label="Mahsulot tafsilotlari">
+      <button class="icon-btn product-modal-close" id="productModalClose" aria-label="Yopish">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="product-modal-inner" id="productModalContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Yordam beradigan robot -->
+  <div class="chatbot" id="chatbot">
+    <div class="chat-hint" id="chatHint" aria-hidden="true">
+      Assalomu alaykum! Qanday yordam kerak? <span>👋</span>
+    </div>
+    <section class="chat-panel" id="chatPanel" role="dialog" aria-label="Yordamchi robot" aria-hidden="true">
+      <header class="chat-header">
+        <div class="chat-bot-avatar" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="2.5" r="1.2" fill="currentColor"/><circle cx="9" cy="13" r="1.1" fill="currentColor"/><circle cx="15" cy="13" r="1.1" fill="currentColor"/><path d="M9.5 16.2c1.5 1 3.5 1 5 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="chat-header-copy">
+          <p class="chat-header-title">UySavdo yordamchisi</p>
+          <p class="chat-header-status"><span class="chat-status-dot"></span> Onlinda — yordam beraman</p>
+        </div>
+        <button type="button" class="chat-close" id="chatClose" aria-label="Yopish">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="chat-msg chat-msg-bot">
+          <p>Assalomu alaykum! 👋 Men UySavdo yordamchisiman. Mahsulotlar, chegirmalar, yetkazib berish yoki buyurtma haqida so'rang.</p>
+          <span class="chat-time">yordamchi</span>
+        </div>
+      </div>
+      <div class="chat-quick" id="chatQuick" aria-label="Tez savollar">
+        <button type="button" class="chat-chip" data-chat-q="Nimalarni bilasan?">📋 Hammasi</button>
+        <button type="button" class="chat-chip" data-chat-q="Chegirmalar bormi?">🏷 Chegirmalar</button>
+        <button type="button" class="chat-chip" data-chat-q="Necha mahsulot bor?">📦 Mahsulotlar</button>
+        <button type="button" class="chat-chip" data-chat-q="Narxlar qancha?">💰 Narxlar</button>
+        <button type="button" class="chat-chip" data-chat-q="Yetkazib berish qanday?">🚚 Yetkazib berish</button>
+        <button type="button" class="chat-chip" data-chat-q="Qanday buyurtma beraman?">🛒 Buyurtma</button>
+        <button type="button" class="chat-chip" data-chat-q="To'lov usullari?">💳 To'lov</button>
+        <button type="button" class="chat-chip" data-chat-q="Telefon raqamingiz?">📞 Aloqa</button>
+      </div>
+      <form class="chat-input-wrap" id="chatForm" onsubmit="return false;">
+        <input type="text" id="chatInput" placeholder="Savolingizni yozing..." autocomplete="off" aria-label="Xabar">
+        <button type="submit" aria-label="Yuborish">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </section>
+    <button type="button" class="chat-fab" id="chatFab" aria-label="Yordamchi robotni ochish" aria-expanded="false">
+      <span class="chat-fab-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="2.5" r="1.2" fill="currentColor"/><circle cx="9" cy="13" r="1.1" fill="currentColor"/><circle cx="15" cy="13" r="1.1" fill="currentColor"/><path d="M9.5 16.2c1.5 1 3.5 1 5 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="chat-fab-label">Yordam</span>
+      <span class="chat-fab-pulse" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
